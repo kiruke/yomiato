@@ -1,4 +1,8 @@
 class ReviewsController < ApplicationController
+  def index
+    @reviews = Review.all.includes(:user, :book).order(created_at: :desc)
+  end
+
   def new
     @review = Review.new
   end
