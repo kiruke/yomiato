@@ -1,0 +1,28 @@
+<article class="w-full min-w-0 box-border rounded-lg border border-[#ddd] p-3 min-[601px]:p-5">  
+  <div class="flex min-h-[150px] items-start gap-3 min-[601px]:gap-5">
+    <a href="<%= review.book.info_link %>" class="block w-[70px] min-w-[70px] min-[601px]:w-[100px] min-[601px]:min-w-[100px]">
+      <img
+        src="<%= review.book.image_link %>"
+        alt="<%= review.book.title %>の表紙"
+        class="w-[70px] h-auto min-[601px]:w-[100px]"
+      >
+    </a>
+
+    <div class="min-w-0">
+      <h3 class="mb-3 text-lg font-bold leading-normal [overflow-wrap:anywhere]">
+        <%= review.book.title %>
+      </h3>
+      <p class="m-0 text-sm text-[#666]">
+        <%= review.book.author %>
+      </p>
+    </div>
+  </div>
+
+  <p class="mt-4 mb-2 text-right text-[13px] text-[#666]">
+    投稿者：<%= review.user.username %>
+  </p>
+
+  <div class="rounded-lg border border-[#ddd] bg-[#f9f9f9] p-4">
+    <p class="m-0 text-[15px] leading-[1.8] whitespace-pre-wrap [overflow-wrap:anywhere]"><%= review.pre_review %></p>
+  </div>
+</article>

@@ -141,5 +141,38 @@ RSpec.describe "Reviews", type: :request do
 
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "未ログインでもレビュー一覧を表示できること" do
+      get root_path
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "レビューの書籍タイトルと本文が表示されること" do
+      user = User.create!(
+        username: "tester",
+        email: "index@example.com",
+        password: "password123",
+        password_confirmation: "password123"
+      )
+
+      book = Book.create!(
+        title: "テスト書籍",
+        author: "テスト著者",
+        isbn: "1234567890123",
+        published_at: "2022-02-02"
+      )
+
+      Review.create!(
+        user: user,
+        book: book,
+        pre_review: "読む前のレビューです。"
+      )
+
+      get root_path
+
+      expect(response.body).to include("テスト書籍")
+      expect(response.body).to include("読む前のレビューです。")
+    end
   end
 end
