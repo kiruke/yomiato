@@ -25,4 +25,9 @@
   <div class="rounded-lg border border-[#ddd] bg-[#f9f9f9] p-4">
     <p class="m-0 text-[15px] leading-[1.8] whitespace-pre-wrap [overflow-wrap:anywhere]"><%= review.pre_review %></p>
   </div>
+
+  <div class="mt-4 text-right">
+    <%= link_to "レビュー詳細を見る →",review_path(review),
+        class: "inline-block rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+  </div>
 </article>
