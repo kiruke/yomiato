@@ -15,6 +15,7 @@ RSpec.describe Review, type: :model do
       title: 'テスト',
       author: 'test',
       isbn: '1234567890123',
+      google_books_id: 'test_google_books_id',
       published_at: '2022-02-02'
     )
   end

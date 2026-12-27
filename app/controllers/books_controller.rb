@@ -1,8 +1,40 @@
 class BooksController < ApplicationController
   def create
-    @book = Book.find_or_create_by(isbn: google_books_params[:isbn]) do |book|
-      book.assign_attributes(google_books_params)
+    isbn = google_books_params[:isbn]
+    google_books_id = google_books_params[:google_books_id]
+
+    if google_books_id.blank?
+      flash.now[:danger] = 'もう一度選択してください'
+      render :search, status: :unprocessable_content
+      return
     end
+
+    book_by_isbn = Book.find_by(isbn: isbn) if isbn.present?
+    book_by_google_id = Book.find_by(google_books_id: google_books_id)
+
+    # 識別子の競合チェック
+    if book_by_isbn.present? && book_by_google_id.present? && book_by_isbn != book_by_google_id
+      flash.now[:danger] = '書籍情報が一致しません'
+      render :search, status: :unprocessable_content
+      return
+    end
+
+    # 識別子の不一致チェック
+    if book_by_google_id.present? && book_by_google_id.isbn.present? && isbn.present? && book_by_google_id.isbn != isbn
+      flash.now[:danger] = '書籍情報が一致しません'
+      render :search, status: :unprocessable_content
+      return
+    end
+
+    @book = book_by_isbn || book_by_google_id
+
+    # 同時登録への対策
+    begin
+      @book ||= Book.create(google_books_params)
+    rescue ActiveRecord::RecordNotUnique
+      @book = Book.find_by(google_books_id: google_books_id)
+    end
+
     if @book.persisted?
       redirect_to new_review_path(book_id: @book.id)
     else
@@ -45,7 +77,7 @@ class BooksController < ApplicationController
 
   def google_books_params
     params.expect(
-      book: %i[title author info_link image_link published_at isbn]
+      book: %i[title author info_link image_link published_at isbn google_books_id]
     )
   end
 end
