@@ -164,6 +164,7 @@ RSpec.describe 'Reviews', type: :request do
         title: 'テスト書籍',
         author: 'テスト著者',
         isbn: '1234567890123',
+        google_books_id: 'test_google_books_id',
         published_at: '2022-02-02'
       )
 
