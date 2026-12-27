@@ -28,11 +28,11 @@ RSpec.describe 'UserSessions', type: :request do
           email: user.email,
           password: 'passwordxxx'
         }
-        
+
         expect(response).to have_http_status(:unprocessable_content)
 
         get books_search_path
-        expect(response).to redirect_to(login_path) 
+        expect(response).to redirect_to(login_path)
       end
 
       it 'ログアウトに成功する' do
@@ -41,11 +41,11 @@ RSpec.describe 'UserSessions', type: :request do
           password: 'password123'
         }
         delete logout_path
-        
+
         expect(response).to have_http_status(303)
 
-        get root_path
-        expect(response).to redirect_to(login_path) 
+        get books_search_path
+        expect(response).to redirect_to(login_path)
       end
     end
   end

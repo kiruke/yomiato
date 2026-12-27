@@ -1,4 +1,14 @@
 class ReviewsController < ApplicationController
+  skip_before_action :require_login, only: %i[index show]
+
+  def index
+    @reviews = Review.includes(:user, :book).order(created_at: :desc)
+  end
+
+  def show
+    @review = Review.find(params[:id])
+  end
+
   def new
     @review = Review.new
   end

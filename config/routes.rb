@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  root to: "books#search"
+  root to: "reviews#index"
 
   get "books/search", to: "books#search"
   post "books", to:  "books#create"
@@ -8,5 +8,5 @@ Rails.application.routes.draw do
   get 'login', to: 'user_sessions#new'
   post 'login', to: 'user_sessions#create'
   delete 'logout', to: 'user_sessions#destroy'
-  resources :reviews, only: %i[new create]
+  resources :reviews, only: %i[new create index show]
 end

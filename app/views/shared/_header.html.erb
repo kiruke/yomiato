@@ -1,13 +1,18 @@
-<header class="site-header">
-  <%= link_to "yomiato", root_path, class: "site-logo" %>
+<header class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+  <div class="flex items-center gap-8">
+    <%= link_to "読み痕", root_path,class: "text-xl font-bold text-gray-800 no-underline" %>
+    <%= link_to "読む前レビュー", books_search_path,class: "text-sm text-gray-700 hover:underline" %>
+  </div>
 
-  <nav class="site-nav">
+  <nav class="flex items-center gap-5">
     <% if logged_in? %>
       <span><%= current_user.username %></span>
-      <%= button_to "ログアウト", logout_path, method: :delete %>
+      <%= button_to "ログアウト", logout_path,
+          method: :delete,
+          class: "rounded border border-gray-300 bg-white px-3 py-2 cursor-pointer" %>
     <% else %>
-      <%= link_to "ログイン", login_path %>
-      <%= link_to "新規登録", new_user_path %>
+      <%= link_to "ログイン", login_path,class: "text-gray-700 hover:underline" %>
+      <%= link_to "新規登録", new_user_path,class: "text-gray-700 hover:underline" %>
     <% end %>
   </nav>
 </header>
