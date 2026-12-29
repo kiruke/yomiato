@@ -3,3 +3,14 @@
 
 @source not "./daisyui{,*}.mjs";
 @plugin "./daisyui.mjs";
+
+
+@theme {
+  --color-yomiato-primary: #3C6D66;
+  --color-yomiato-hover: #35635D;
+  --color-yomiato-background: #E8ECEB;
+  --color-yomiato-text: #263431;
+  --color-yomiato-card: #F9F7F2;
+  --color-yomiato-border: #CDD5D2;
+  --color-yomiato-input: #FDFCF9;
+}

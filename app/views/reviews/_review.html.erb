@@ -1,33 +1,50 @@
-<article class="w-full min-w-0 box-border rounded-lg border border-[#ddd] p-3 min-[601px]:p-5">  
-  <div class="flex min-h-[150px] items-start gap-3 min-[601px]:gap-5">
-    <a href="<%= review.book.info_link %>" class="block w-[70px] min-w-[70px] min-[601px]:w-[100px] min-[601px]:min-w-[100px]">
-      <img
-        src="<%= review.book.image_link %>"
-        alt="<%= review.book.title %>の表紙"
-        class="w-[70px] h-auto min-[601px]:w-[100px]"
-      >
-    </a>
+<article class="flex w-full min-w-0 box-border flex-col rounded-sm border border-solid border-yomiato-border bg-yomiato-card p-5 sm:p-6">
+
+  <div class="flex min-h-[150px] items-start gap-4">
+
+    <div class="w-20 shrink-0 sm:w-24">
+      <% if review.book.image_link.present? %>
+        <%= link_to review.book.info_link do %>
+          <%= image_tag review.book.image_link,
+              alt: "#{review.book.title}の表紙",
+              class: "block h-auto w-full" %>
+        <% end %>
+      <% else %>
+        <div class="flex aspect-[2/3] items-center justify-center bg-yomiato-background text-xs">
+          表紙なし
+        </div>
+      <% end %>
+    </div>
 
     <div class="min-w-0">
-      <h3 class="mb-3 text-lg font-bold leading-normal [overflow-wrap:anywhere]">
+      <h3 class="m-0 text-lg font-semibold leading-relaxed [overflow-wrap:anywhere]">
         <%= review.book.title %>
       </h3>
-      <p class="m-0 text-sm text-[#666]">
+
+      <p class="mb-0 mt-2 text-sm">
         <%= review.book.author %>
       </p>
     </div>
+
   </div>
 
-  <p class="mt-4 mb-2 text-right text-[13px] text-[#666]">
+  <div class="my-5 border-0 border-t border-solid border-yomiato-border"></div>
+
+  <div class="flex-1">
+    <p class="mb-3 mt-0 text-xs opacity-70">
+      <%= Review.human_attribute_name(:pre_review) %>
+    </p>
+
+    <p class="m-0 text-sm leading-[1.9] whitespace-pre-wrap [overflow-wrap:anywhere]"><%= review.pre_review %></p>
+  </div>
+
+  <p class="mb-0 mt-6 text-right text-xs opacity-70">
     投稿者：<%= review.user.username %>
   </p>
 
-  <div class="rounded-lg border border-[#ddd] bg-[#f9f9f9] p-4">
-    <p class="m-0 text-[15px] leading-[1.8] whitespace-pre-wrap [overflow-wrap:anywhere]"><%= review.pre_review %></p>
+  <div class="mt-4 text-right">
+    <%= link_to "レビュー詳細を見る →", review_path(review),
+        class: "inline-block rounded-full border border-solid border-yomiato-border bg-transparent px-4 py-2 text-sm font-medium text-yomiato-primary no-underline transition-colors duration-200 hover:border-yomiato-primary hover:bg-yomiato-primary hover:text-yomiato-card focus-visible:outline-2 focus-visible:outline-yomiato-primary" %>
   </div>
 
-  <div class="mt-4 text-right">
-    <%= link_to "レビュー詳細を見る →",review_path(review),
-        class: "inline-block rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-  </div>
 </article>

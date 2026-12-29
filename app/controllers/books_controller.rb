@@ -20,7 +20,7 @@ class BooksController < ApplicationController
     end
 
     # 識別子の不一致チェック
-    if book_by_google_id.present? && book_by_google_id.isbn.present? && isbn.present? && book_by_google_id.isbn != isbn
+    if isbn_mismatch?(book_by_google_id, isbn)
       flash.now[:danger] = '書籍情報が一致しません'
       render :search, status: :unprocessable_content
       return
@@ -33,9 +33,15 @@ class BooksController < ApplicationController
       @book ||= Book.create(google_books_params)
     rescue ActiveRecord::RecordNotUnique
       @book = Book.find_by(google_books_id: google_books_id)
+
+      if isbn_mismatch?(@book, isbn)
+        flash.now[:danger] = '書籍情報が一致しません'
+        render :search, status: :unprocessable_content
+        return
+      end
     end
 
-    if @book.persisted?
+    if @book&.persisted?
       redirect_to new_review_path(book_id: @book.id)
     else
       flash.now[:danger] = 'もう一度選択してください'
@@ -79,5 +85,9 @@ class BooksController < ApplicationController
     params.expect(
       book: %i[title author info_link image_link published_at isbn google_books_id]
     )
+  end
+
+  def isbn_mismatch?(book, isbn)
+    book.present? && book.isbn.present? && isbn.present? && book.isbn != isbn
   end
 end

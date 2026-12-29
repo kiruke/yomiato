@@ -11,6 +11,16 @@ RSpec.describe 'Reviews', type: :request do
       )
     end
 
+    let(:book) do
+      Book.create!(
+        title: 'テスト',
+        author: 'test',
+        isbn: '1234567890123',
+        google_books_id: 'test_google_books_id',
+        published_at: '2022-02-02'
+      )
+    end
+
     it '未ログインの場合、ログイン画面にリダイレクトされること' do
       get '/reviews/new'
 
@@ -22,7 +32,9 @@ RSpec.describe 'Reviews', type: :request do
         email: user.email,
         password: 'password123'
       }
-      get '/reviews/new'
+      get new_review_path, params: {
+        book_id: book.id
+      }
 
       expect(response).to have_http_status(:success)
     end
