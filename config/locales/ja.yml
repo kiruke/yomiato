@@ -21,3 +21,4 @@ ja:
     write: "%{name}を書く"
     submit: "%{name}を残す"
     index_title: "みんなの%{name}"
+    view: "%{name}を見る"
