@@ -62,6 +62,7 @@ class BooksController < ApplicationController
     end
 
     review_ids_by_google_books_id = current_user.books.pluck(:google_books_id, 'reviews.id').to_h
+    review_ids_by_isbn = current_user.books.where.not(isbn: [nil, '']).pluck(:isbn, 'reviews.id').to_h
     @book_data = (data['items'] || []).map do |book|
       identifiers = book['volumeInfo']['industryIdentifiers'] || []
       isbn_data = identifiers.find do |item|
@@ -76,7 +77,7 @@ class BooksController < ApplicationController
         published_at: book['volumeInfo']['publishedDate'],
         google_books_id: book['id'],
         isbn: isbn,
-        review_id: review_ids_by_google_books_id[book['id']]
+        review_id: review_ids_by_isbn[isbn] || review_ids_by_google_books_id[book['id']]
       }
     end
   end
