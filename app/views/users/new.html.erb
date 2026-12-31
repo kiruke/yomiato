@@ -1,29 +1,48 @@
-<div class="container">
-  <div class="row">
-    <div class="col-md-10 col-lg-8 mx-auto">
-      <h1>ユーザー登録</h1>
-      <%= form_with model: @user do |f| %>
-        <div class="mb-3">
-          <%= f.label :username, class: "form-label" %>
-          <%= f.text_field :username, class: "form-control" %>
+<div class="flex min-h-screen w-full box-border justify-center bg-yomiato-background px-4 py-16 text-yomiato-text">
+  <div class="w-full max-w-sm">
+
+    <div class="mb-8 text-center">
+      <h1 class="m-0 text-3xl font-semibold tracking-wide">yomiato.</h1>
+      <svg class="mx-auto -mt-1 block h-5 w-36 text-yomiato-primary"
+          viewBox="0 0 112 20"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+        <path d="M1 12 Q25 3 51 9 Q75 16 111 5 Q83 15 51 14 L1 14 Z"
+              fill="currentColor" />
+      </svg>
+    </div>
+
+    <div class="rounded-sm border border-yomiato-border bg-yomiato-card p-8">
+      <h2 class="mb-8 text-center text-xl font-medium">ユーザー登録</h2>
+
+      <%= form_with model: @user, class: "space-y-5" do |f| %>
+        <div>
+          <%= f.label :username, "ユーザー名", class: "mb-2 block text-sm" %>
+          <%= f.text_field :username, class: "input box-border w-full rounded-sm border-yomiato-border bg-white text-yomiato-text" %>
         </div>
-        <div class="mb-3">
-          <%= f.label :email, class: "form-label" %>
-          <%= f.email_field :email, class: "form-control" %>
+
+        <div>
+          <%= f.label :email, "メールアドレス", class: "mb-2 block text-sm" %>
+          <%= f.email_field :email, class: "input box-border w-full rounded-sm border-yomiato-border bg-white text-yomiato-text" %>
         </div>
-        <div class="mb-3">
-          <%= f.label :password, class: "form-label" %>
-          <%= f.password_field :password, class: "form-control" %>
+
+        <div>
+          <%= f.label :password, "パスワード", class: "mb-2 block text-sm" %>
+          <%= f.password_field :password, class: "input box-border w-full rounded-sm border-yomiato-border bg-white text-yomiato-text" %>
         </div>
-        <div class="mb-3">
-          <%= f.label :password_confirmation, class: "form-label" %>
-          <%= f.password_field :password_confirmation, class: "form-control" %>
+
+        <div>
+          <%= f.label :password_confirmation, "パスワード（確認）", class: "mb-2 block text-sm" %>
+          <%= f.password_field :password_confirmation, class: "input box-border w-full rounded-sm border-yomiato-border bg-white text-yomiato-text" %>
         </div>
-        <%= f.submit "登録", class: "btn btn-primary" %>
+
+        <%= f.submit "登録する", class: "btn box-border w-full rounded-sm border-0 bg-yomiato-primary text-white hover:bg-yomiato-hover" %>
       <% end %>
-      <div class='text-center'>
-        <%= link_to 'ログインページへ', login_path %>
+
+      <div class="mt-8 border-t border-yomiato-border pt-6 text-center">
+        <%= link_to "ログインページへ", login_path, class: "text-sm text-yomiato-hover hover:underline" %>
       </div>
     </div>
+
   </div>
 </div>

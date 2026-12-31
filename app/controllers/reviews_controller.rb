@@ -10,6 +10,7 @@ class ReviewsController < ApplicationController
   end
 
   def new
+    @book = Book.find(params[:book_id])
     @review = Review.new
   end
 
@@ -18,6 +19,7 @@ class ReviewsController < ApplicationController
     if @review.save
       redirect_to root_path, notice: 'レビューを投稿しました'
     else
+      @book = @review.book
       render :new, status: :unprocessable_content
     end
   end

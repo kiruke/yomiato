@@ -27,6 +27,193 @@ RSpec.describe 'Books', type: :request do
 
       expect(response).to redirect_to(login_path)
     end
+
+    it 'Google Books IDが一致する投稿済み書籍にはレビューへのリンクが表示されること' do
+      book = Book.create!(
+        title: 'テスト',
+        author: '著者',
+        isbn: '',
+        google_books_id: 'test_book',
+        published_at: '2022-02-02'
+      )
+
+      review = Review.create!(
+        pre_review: 'テストレビュー',
+        user: user,
+        book: book
+      )
+
+      post login_path, params: {
+        email: user.email,
+        password: 'password123'
+      }
+
+      api_response = {
+        'items' => [
+          {
+            'id' => 'test_book',
+            'volumeInfo' => {
+              'title' => 'テスト',
+              'authors' => ['著者'],
+              'publishedDate' => '2022-02-02',
+              'industryIdentifiers' => [
+                { 'type' => 'ISBN_13', 'identifier' => '' }
+              ]
+            }
+          }
+        ]
+      }
+
+      # モックを設定してGoogleBooksClient.searchメソッドがapi_responseを返すようにする
+      allow(GoogleBooksClient).to receive(:search).and_return(api_response)
+
+      get books_search_path, params: {
+        query: 'テスト'
+      }
+
+      expect(response).to have_http_status(:success)
+      expect(Capybara.string(response.body)).to have_link(I18n.t('reviews.view',
+                                                                 name: Review.human_attribute_name(:pre_review), href: review_path(review)))
+    end
+
+    it 'Google Books IDが異なってもISBNが一致する投稿済み書籍にはレビューへのリンクが表示されること' do
+      book = Book.create!(
+        title: 'テスト',
+        author: '著者',
+        isbn: '9784314011778',
+        google_books_id: 'test_book_a',
+        published_at: '2022-02-02'
+      )
+
+      review = Review.create!(
+        pre_review: 'テストレビュー',
+        user: user,
+        book: book
+      )
+
+      post login_path, params: {
+        email: user.email,
+        password: 'password123'
+      }
+
+      api_response = {
+        'items' => [
+          {
+            'id' => 'test_book_b',
+            'volumeInfo' => {
+              'title' => 'テスト',
+              'authors' => ['著者'],
+              'publishedDate' => '2022-02-02',
+              'industryIdentifiers' => [
+                { 'type' => 'ISBN_13', 'identifier' => '9784314011778' }
+              ]
+            }
+          }
+        ]
+      }
+
+      # モックを設定してGoogleBooksClient.searchメソッドがapi_responseを返すようにする
+      allow(GoogleBooksClient).to receive(:search).and_return(api_response)
+
+      get books_search_path, params: {
+        query: 'テスト'
+      }
+
+      expect(response).to have_http_status(:success)
+      expect(Capybara.string(response.body)).to have_link(
+        I18n.t('reviews.view', name: Review.human_attribute_name(:pre_review)), href: review_path(review)
+      )
+    end
+
+    it 'Google Books IDとISBNが一致しない書籍にはレビュー投稿ボタンが表示されること' do
+      book = Book.create!(
+        title: 'テスト',
+        author: '著者',
+        isbn: '9784314011778',
+        google_books_id: 'test_book_a',
+        published_at: '2022-02-02'
+      )
+
+      review = Review.create!(
+        pre_review: 'テストレビュー',
+        user: user,
+        book: book
+      )
+
+      post login_path, params: {
+        email: user.email,
+        password: 'password123'
+      }
+
+      api_response = {
+        'items' => [
+          {
+            'id' => 'test_book',
+            'volumeInfo' => {
+              'title' => 'テスト',
+              'authors' => ['著者'],
+              'publishedDate' => '2022-02-02',
+              'industryIdentifiers' => [
+                { 'type' => 'ISBN_13', 'identifier' => '1184314011777' }
+              ]
+            }
+          }
+        ]
+      }
+
+      allow(GoogleBooksClient).to receive(:search).and_return(api_response)
+
+      get books_search_path, params: {
+        query: 'テスト'
+      }
+
+      expect(response).to have_http_status(:success)
+      expect(Capybara.string(response.body)).to have_button(
+        I18n.t('reviews.write', name: Review.human_attribute_name(:pre_review))
+      )
+    end
+
+    it 'ISBNが空でもGoogle Books IDが異なる書籍にはレビュー投稿ボタンが表示されること' do
+      book = Book.create!(
+        title: 'テスト',
+        author: '著者',
+        isbn: '',
+        google_books_id: 'test_book_a',
+        published_at: '2022-02-02'
+      )
+
+      post login_path, params: {
+        email: user.email,
+        password: 'password123'
+      }
+
+      api_response = {
+        'items' => [
+          {
+            'id' => 'test_book_b',
+            'volumeInfo' => {
+              'title' => 'テスト',
+              'authors' => ['著者'],
+              'publishedDate' => '2022-02-02',
+              'industryIdentifiers' => [
+                { 'type' => 'ISBN_13', 'identifier' => '' }
+              ]
+            }
+          }
+        ]
+      }
+
+      allow(GoogleBooksClient).to receive(:search).and_return(api_response)
+
+      get books_search_path, params: {
+        query: 'テスト'
+      }
+
+      expect(response).to have_http_status(:success)
+      expect(Capybara.string(response.body)).to have_button(
+        I18n.t('reviews.write', name: Review.human_attribute_name(:pre_review))
+      )
+    end
   end
 
   describe 'POST /books' do

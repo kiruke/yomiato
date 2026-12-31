@@ -1,0 +1,24 @@
+ja:
+  activerecord:
+    attributes:
+      review:
+        pre_review: 読前レビュー
+        book_id: この書籍
+    errors:
+      models:
+        review:
+          attributes:
+            pre_review:
+              blank: を入力してください
+              too_long: は%{count}文字以内で入力してください
+            book_id:
+              taken: 既ににレビューを投稿しています
+
+  errors:
+    format: "%{attribute}%{message}"
+
+  reviews:
+    write: "%{name}を書く"
+    submit: "%{name}を残す"
+    index_title: "みんなの%{name}"
+    view: "%{name}を見る"
